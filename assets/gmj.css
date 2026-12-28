@@ -1,0 +1,237 @@
+/* GetMeAJob's website, three pages: index, privacy, connected. Look B, "the night shift" (app card #2146).
+   The colours are the web chat's own (docs/research/design-system.md in the app repo). No web fonts,
+   no third-party requests, no pictures but the tab icon: the system font, 400 and 700 only. */
+
+/* --- tokens (light) --- */
+:root {
+  --bg: #EFF3FA;
+  --surface: #FFFFFF;
+  --surface-2: #E3E9F6;
+  --ink: #14204A;
+  --muted: #50608A;
+  --line: #CFD9EA;
+  --line-strong: #6B7AA6;
+  --brand: #3340C9;
+  --brand-strong: #2630A0;
+  --on-brand: #FFFFFF;
+  --focus: #C2410C;
+  --me: #DCE4FB;
+  --night: #17225C;
+  --night-ink: #F0F3FF;
+  --night-muted: #B4C0EE;
+  --night-line: #34428A;
+  --night-focus: #FDBA74;
+  --night-done: #5FD6C5;
+  --ask: #FFE3BF;
+  --ask-ink: #40200A;
+  --agent-a: #0B63A5;
+  --agent-b: #6D4AE0;
+  --agent-c: #15A0B8;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --band-h: 56px;
+  color-scheme: light dark;
+}
+/* --- tokens (dark) --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F173D;
+    --surface: #18224F;
+    --surface-2: #202B5E;
+    --ink: #EDF1FF;
+    --muted: #AEBBE6;
+    --line: #33407A;
+    --line-strong: #7F8DC8;
+    --brand: #A9B6FF;
+    --brand-strong: #C9D1FF;
+    --on-brand: #111A45;
+    --focus: #FDBA74;
+    --me: #2B3878;
+    --night: #0A1030;
+    --night-line: #2B3672;
+  }
+}
+
+/* --- base --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+@media (min-width: 700px) { html:not(.home) { scroll-padding-top: calc(var(--band-h) + 16px); } } /* under the sticky band */
+body { margin: 0; font: 400 1.0625rem/1.5 var(--font); color: var(--ink); background: var(--bg); overflow-wrap: anywhere; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; }
+a { color: var(--brand); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--brand-strong); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+code { font-family: var(--mono); font-size: 0.92em; background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 6px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* skip link: first in the page, visible on focus */
+.skip {
+  position: absolute; left: 12px; top: -200px; z-index: 20; padding: 10px 16px; border-radius: 12px;
+  background: var(--ask); color: var(--ask-ink); font-weight: 700;
+}
+.skip:focus { top: 12px; outline-color: var(--ask-ink); outline-offset: -6px; }
+
+/* --- buttons: all alike, with a clear edge --- */
+.button, .btn, .signin, .btns span:not(.vh) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px;
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--line-strong); border-radius: 12px;
+  font: 700 1rem/1.2 var(--font); text-decoration: none; cursor: pointer;
+}
+.button:hover, .btn:hover { background: var(--surface-2); color: var(--ink); }
+
+/* --- the home page's frame: Tavvo's night panel, and the page beside it, as in the chat --- */
+.side, .band { --focus: var(--night-focus); background: var(--night); color: var(--night-ink); border-bottom: 1px solid var(--night-line); }
+.side-in { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 16px; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } /* with large letters Sign in goes under the name */
+.who-text { flex: 1 1 6rem; min-width: 0; }
+.name { font-size: 1.125rem; line-height: 1.1; font-weight: 700; }
+.sub { font-size: 0.875rem; line-height: 1.35; color: var(--night-muted); }
+.signin { flex: none; background: none; border-color: var(--night-muted); color: var(--night-ink); }
+.signin:hover { background: var(--night-line); color: var(--night-ink); }
+.side h1, .doc-body h1, .panel h1 { font-size: 1.875rem; line-height: 1.12; }
+/* the mark: the only gradient on the page */
+.mark { flex: none; width: 32px; height: 32px; padding: 3px; border-radius: 50%; background: var(--night-done); }
+.mark i { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--night); }
+.mark i, .ring i {
+  background: var(--agent-a);
+  background: radial-gradient(circle at 30% 28%, #fff 0 9%, transparent 10%), conic-gradient(from 200deg, var(--agent-a), var(--agent-b), var(--agent-c), var(--agent-a));
+}
+/* the amber box: in the chat it holds what waits for your yes; here, the one thing a visitor can do */
+.ask { --focus: var(--ask-ink); background: var(--ask); color: var(--ask-ink); border-radius: 16px; padding: 16px; }
+.ask h2 { font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
+.ask p { margin-bottom: 12px; }
+.ask .button { background: var(--ask-ink); border-color: var(--ask-ink); color: #fff; }
+.ask .button:hover { background: #2A1405; }
+.side-nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+@media (max-width: 400px) { .side-nav { gap: 0 10px; } } /* the four links stay on one row at 375px */
+@media (max-width: 374px) { .side-nav { display: grid; grid-template-columns: 1fr 1fr; } } /* narrower: two rows of two */
+.side-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--night-ink); }
+
+/* the page column: as wide as the chat's talk */
+.col { max-width: 48rem; margin-inline: auto; padding: 24px 16px 32px; }
+.col > section + section { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+.col h2, .doc-body h2 { font-size: 1.375rem; line-height: 1.2; margin-bottom: 16px; }
+
+/* --- the example: Tavvo at work, drawn with the chat's own parts --- */
+.example { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.example figcaption { display: flex; gap: 12px; padding: 12px 16px; background: var(--surface-2); font-size: 0.875rem; line-height: 1.4; }
+.example b { display: block; font-size: 1rem; }
+.talk { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.talk > :not(.me) { max-width: 38rem; }
+.job > :first-child > span { display: block; }
+.me { align-self: flex-end; max-width: 80%; padding: 10px 16px; background: var(--me); border: 1px solid transparent; border-radius: 18px 18px 4px 18px; } /* the edge is seen in forced colours */
+/* drawn, not real: no link, no focus */
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btns span:not(.vh) { cursor: default; }
+@media (max-width: 480px) { .btns span:not(.vh) { flex: 1 1 100%; } }
+/* the turning ring says the same as the words beside it: Tavvo is writing */
+.ring { flex: none; position: relative; width: 32px; height: 32px; margin-top: 2px; }
+.ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--brand) 0 32%, var(--line) 0); animation: turn 2.4s linear infinite;
+}
+.ring i { position: absolute; inset: 3px; border-radius: 50%; border: 2px solid var(--surface-2); }
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .ring::before { animation: none; } }
+.note { margin-top: 12px; color: var(--muted); font-size: 0.875rem; }
+
+/* --- plain lists, ruled like the chat's done list: no cards, no icons --- */
+.rows, .steps { margin: 0; padding: 0; list-style: none; }
+.rows li { padding: 16px 0; border-top: 1px solid var(--line); }
+.rows li:first-child { border-top: 0; padding-top: 0; }
+.rows li:last-child { padding-bottom: 0; }
+.rows h3 { font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0; }
+.rows p { margin-top: 4px; }
+.steps { counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 16px 44px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -3px; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--me); font-weight: 700;
+}
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { min-height: 48px; padding: 12px 0; font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--brand); }
+details p { padding-bottom: 16px; max-width: 42rem; }
+.col > section > .button { margin-top: 12px; }
+.foot { max-width: 48rem; margin-inline: auto; padding: 0 16px 32px; color: var(--muted); font-size: 0.875rem; }
+.foot p:first-child a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* --- a computer (900px and wider): the panel stands at the left --- */
+@media (min-width: 900px) {
+  .frame { display: grid; grid-template-columns: clamp(340px, 34vw, 440px) minmax(0, 1fr); }
+  .side { border-bottom: 0; border-right: 1px solid var(--night-line); }
+  .side-in { min-height: 100vh; padding: 24px 28px; gap: 24px; }
+  .who { gap: 16px; }
+  .side .mark { width: 56px; height: 56px; padding: 5px; }
+  .side .mark i { border-width: 3px; }
+  .side .name { font-size: 1.5rem; }
+  .side h1, .doc-body h1, .panel h1 { font-size: 2.375rem; line-height: 1.08; }
+  .side h1 { margin-top: 8px; }
+  .side .side-nav { margin-top: auto; flex-direction: column; }
+  .col { padding: 32px 32px 48px; }
+  .example figcaption { padding: 12px 24px; }
+  .talk { padding: 24px; }
+  .rows li { display: grid; grid-template-columns: min(15rem, 50%) minmax(0, 1fr); gap: 24px; }
+  .rows p { margin-top: 0; }
+  .foot { padding: 0 32px 48px; }
+}
+/* it stays in view only when the window is tall enough to hold all of it (measured: 798px at 1280, 892px at 900) */
+@media (min-width: 80em) and (min-height: 51em), (min-width: 56.25em) and (min-height: 56em) { .side-in { position: sticky; top: 0; } }
+
+/* --- the band on privacy and connected: the panel's top row, on every width --- */
+.wrap { width: min(72rem, 100% - 32px); margin-inline: auto; }
+.band .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px; min-height: var(--band-h); padding: 5px 0; }
+.brand { display: flex; align-items: center; gap: 12px; flex: 1 1 10rem; min-width: 0; min-height: 44px; color: var(--night-ink); text-decoration: none; }
+.brand:hover { color: var(--night-ink); }
+.name, .sub { display: block; }
+.band .side-nav { flex-basis: 100%; }
+.side-nav a[aria-current="page"] { font-weight: 700; }
+/* one row, and always in view; on a phone it would take a fifth of the screen */
+@media (min-width: 700px) {
+  .band { position: sticky; top: 0; z-index: 10; }
+  .brand { flex: none; }
+  .band .side-nav { flex-basis: auto; margin-left: auto; }
+}
+
+/* --- the footer of privacy and connected --- */
+.site-footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; align-items: center; }
+.site-footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* --- the privacy page --- */
+.doc { padding: 32px 0 48px; }
+.doc .wrap { display: grid; gap: 32px; }
+.doc-body { max-width: 70ch; min-width: 0; }
+.doc-body h1, .panel h1 { margin-bottom: 16px; }
+.doc-body h2 { margin-top: 32px; }
+.doc-body p, .panel p { margin-bottom: 1em; }
+.doc-body li { margin-bottom: 0.5em; }
+.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.toc-title { font-size: 0.875rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.toc ol { margin: 0; padding-left: 28px; }
+.toc a { display: block; padding: 6px 0; line-height: 1.3; }
+@media (pointer: coarse) { .toc a { padding: 11px 0; } } /* 44px for a finger */
+@media (min-width: 1000px) {
+  .doc .wrap { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+  .toc { position: sticky; top: calc(var(--band-h) + 24px); max-height: calc(100vh - var(--band-h) - 48px); overflow-y: auto; }
+}
+
+/* --- the Gmail page (connected); .btn is kept by name for its script --- */
+.panel { max-width: 36rem; margin: 32px auto 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 5vw, 36px); }
+.codebox {
+  display: block; width: 100%; padding: 14px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px;
+  background: var(--surface-2); color: var(--ink); font: 1.1rem/1.4 var(--mono); word-break: break-all; resize: none;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 1em 0; }
+.btn:not(.secondary) { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.btn:not(.secondary):hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+
+@media print {
+  .band, .skip, .toc, .site-footer nav { display: none; }
+  body { background: #fff; color: #000; }
+  .side, .ask, .side .button, .signin { --night-ink: #000; --night-muted: #000; background: none; color: #000; }
+}
