@@ -30,7 +30,7 @@
 <article class="doc-body">
 <h1>The Vhanp Chrome extension</h1>
 <p>It helps you fill in a job application form. You check the form. Then you send it yourself.</p>
-<p>In Chrome it still has our old name: <strong>GetMeAJob: Help me apply</strong>. Its picture is a bag with a green tick, on a blue square. Where its panel says GetMeAJob or Tavvo, it means Vhanp.</p>
+<p>In Chrome it still has our old name: <strong>GetMeAJob: Help me apply</strong>. Its picture is a bag with a green tick, on a blue square.</p>
 <p><a class="button" href="https://chromewebstore.google.com/detail/pmkibpjicjglhdgknnlbndehdhmeibao">Get it from the Chrome Web Store</a></p>
 
 <h2 id="does">What it does</h2>
@@ -58,35 +58,36 @@
 <ul>
 <li>10 credits to fill in the form for one job from your list. It asks before it uses them.</li>
 <li>If nothing is filled in, you get the credits back.</li>
-<li><strong>Draft answers</strong> and <strong>Fill the rest with AI</strong> cost nothing more.</li>
+<li><strong>Write the rest for me</strong> costs nothing more.</li>
 <li>Filling in only your details, for a job that is not in your list, is free.</li>
 <li>Everyone gets 150 free credits on the first of each month.</li>
 </ul>
 
 <h2 id="use">How to use it</h2>
-<!-- The steps live here and nowhere else on the site. They describe version 1.5.0 of the extension:
+<!-- The steps live here and nowhere else on the site. They describe version 1.6.0 of the extension:
      check every button name against the panel when a new version goes to the store. -->
 <ol class="steps">
 <li><strong>Add it to Chrome.</strong> On your computer, open <a href="https://chromewebstore.google.com/detail/pmkibpjicjglhdgknnlbndehdhmeibao">its page in the Chrome Web Store</a> and press <strong>Add to Chrome</strong>. Then press the puzzle piece at the top of Chrome, and the pin beside <strong>GetMeAJob: Help me apply</strong>.</li>
 <li><strong>Get a code.</strong> In Telegram, send <code>/extension</code> to your buddy.</li>
 <li><strong>Connect, once.</strong> Click the GetMeAJob icon. A panel opens at the side. Type the code there and press <strong>Connect</strong>. A code works once, for 10 minutes.</li>
-<li><strong>Check your answers.</strong> If the panel shows <strong>Your standing answers</strong>, read them. If they are right, press <strong>Confirm</strong>. It will then put them into job forms. If one is wrong, do not press Confirm. Press <strong>This isn't right</strong>: it tells you how to change your answers.</li>
+<li><strong>Check your answers.</strong> If the panel shows <strong>Your standing answers</strong>, read them. If they are right, press <strong>Confirm</strong>. From then on they go into job forms with the rest, your earliest start date too. If one is wrong, do not press Confirm. Press <strong>This isn't right</strong>: it tells you how to change your answers.</li>
 <li><strong>Open the application form.</strong> This is the page with the boxes to fill in, not the job advert.</li>
 <li><strong>Click the GetMeAJob icon</strong> on that page, even if the panel is already open.</li>
+<li><strong>Check the job.</strong> When it can tell, the panel shows which job the form is for. If it is the wrong job, press <strong>change</strong>.</li>
 <li><strong>Press Fill in this form.</strong></li>
-<li><strong>Choose the job, if it asks.</strong> Sometimes the panel chooses the job itself. If it asks, choose one and press <strong>Use this job for this page</strong>. The list has jobs that Vhanp wrote a CV for and you have not applied to. For another job, choose <strong>A job not in my list: fill my details only</strong>.</li>
-<li><strong>Press Go ahead, if it asks about credits.</strong> This question does not name the job.</li>
-<li><strong>Check the job's name.</strong> The panel says <strong>Filled</strong>, a number, and the job's name. If it is the wrong job, do not press <strong>Attach</strong>, <strong>Draft answers</strong> or <strong>I've submitted it</strong>: they would use the wrong job. If you chose it yourself, close the panel, click the GetMeAJob icon, press <strong>Fill in this form</strong> again and choose the right one. If the panel chose it, you cannot change it: add the right CV yourself, check every answer, and tell your buddy in the chat when you have applied.</li>
-<li><strong>Look at the page.</strong> A solid line with a tick means filled. A dashed line with a dot means it is left for you.</li>
+<li><strong>Choose the job, if it asks.</strong> Choose one and press <strong>Use this job for this page</strong>. The list has jobs that Vhanp wrote a CV for and you have not applied to. For another job, choose <strong>A job not in my list: fill my details only</strong>.</li>
+<li><strong>Press Go ahead, if it asks about credits.</strong> Check the job's name at the top of the panel first.</li>
+<li><strong>See what it did.</strong> The panel says how many boxes it filled, such as <strong>Filled 14 of 17</strong>, and the job's name. On the page, a solid line with a tick means filled. A dashed line with a dot means it is left for you. If it is the wrong job, open <strong>Wrong job?</strong> and press <strong>Choose another job</strong>. What is already in the form stays there, so check it.</li>
 <li><strong>Your CV.</strong> If it asks to attach it, press <strong>Attach</strong> or <strong>Not now</strong>. Some sites send a file to the employer as soon as you attach it.</li>
-<li><strong>Finish the form.</strong> Fill in what is left. Read every answer. If the form has more pages, press <strong>Fill in this form</strong> again on each one. You do not pay again for the same job.</li>
-<li><strong>Press Submit on the employer's site.</strong> For a job from your list, then press <strong>I've submitted it</strong> in the panel. If a new page has loaded, that button is gone. The panel may then show <strong>Mark as applied</strong>: press it. If you see neither button, tell your buddy in the chat that you applied.</li>
+<li><strong>Let it write the rest, if you like.</strong> If you see <strong>Write the rest for me</strong>, you can press it. It uses AI to write answers for what is left. Read them. They go into the form only when you press <strong>Use these answers</strong>. <strong>Take them out again</strong> empties the text boxes you have not changed since.</li>
+<li><strong>Finish the form.</strong> The panel has one list of what is left for you. Press a line to go to its box on the page. Read every answer in the form. If the form has more pages, press <strong>Fill in this form</strong> again on each one. You do not pay again for the same job.</li>
+<li><strong>Press Submit on the employer's site.</strong> For a job from your list, then press <strong>I've submitted it</strong> in the panel. If a new page has loaded and that button is gone, tell your buddy in the chat that you applied.</li>
 </ol>
-<p>You may also see <strong>Draft answers</strong> or <strong>Fill the rest with AI</strong>. They use AI. They show you the words first. Nothing goes into the form until you press <strong>Use these</strong>.</p>
+<p>Once you are connected, this guide in short, <strong>Privacy</strong> and <strong>Disconnect this browser</strong> are under <strong>Settings</strong> in the panel.</p>
 
 <h2 id="not-yet">What it does not do yet</h2>
 <ul>
-<li>It does not add your jobs and schools by itself. <strong>Fill the rest with AI</strong> may offer to add more rows. Check them well.</li>
+<li>It does not add your jobs and schools yet. Please add them yourself. On some forms, <strong>Write the rest for me</strong> may offer to add more rows. Check them well.</li>
 <li>It always leaves a date split into Month and Year boxes empty.</li>
 <li>It does not work on LinkedIn, Indeed or Totaljobs, or their sister sites. Their rules do not allow it. Use the employer's own site.</li>
 <li>It does not sign in or make accounts for you.</li>
@@ -94,8 +95,8 @@
 <li>It cannot fill every form or every question.</li>
 </ul>
 
-<h2 id="empty">Panel empty the first time?</h2>
-<p>Close the panel. Then click the GetMeAJob icon again.</p>
+<h2 id="empty">Panel empty?</h2>
+<p>Wait ten seconds. If the panel shows <strong>Try again</strong>, press it. If that does not help, close the panel and click the GetMeAJob icon again.</p>
 <p>What the extension reads and sends is in the <a href="privacy.html#extension">privacy policy</a>.</p>
 </article>
 </div>
